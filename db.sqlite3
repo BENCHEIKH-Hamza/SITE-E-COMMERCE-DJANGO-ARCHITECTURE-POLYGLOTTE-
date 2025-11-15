@@ -1,0 +1,202 @@
+CREATE TABLE Client (
+    id_client INTEGER PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    mot_de_passe VARCHAR(255) NOT NULL,  -- Hash du mot de passe
+    telephone VARCHAR(20),
+    date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    est_actif BOOLEAN DEFAULT TRUE,
+    date_derniere_connexion TIMESTAMP,
+);
+
+CREATE TABLE AdresseClient (
+    id_adresse INTEGER PRIMARY KEY,
+    id_client INTEGER NOT NULL,
+    rue VARCHAR(255) NOT NULL,
+    ville VARCHAR(100) NOT NULL,
+    code_postal VARCHAR(20) NOT NULL,
+    pays VARCHAR(100) NOT NULL DEFAULT 'Maroc',
+    est_principale BOOLEAN DEFAULT FALSE,
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_client) REFERENCES Client(id_client) ON DELETE CASCADE
+);
+
+
+CREATE TABLE Notification (
+    id_notification INTEGER PRIMARY KEY,
+    id_client INTEGER NOT NULL,
+    message TEXT NOT NULL,
+    type_notification VARCHAR(50) NOT NULL,  -- 'commande', 'paiement', 'livraison', 'promotion'
+    date_envoi TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    est_lu BOOLEAN DEFAULT FALSE,
+    date_lecture TIMESTAMP,
+    FOREIGN KEY (id_client) REFERENCES Client(id_client) ON DELETE CASCADE,
+    CONSTRAINT chk_type_notif CHECK (type_notification IN ('commande', 'paiement', 'livraison', 'promotion', 'systeme'))
+);
+
+
+CREATE TABLE Categorie (
+    id_categorie INTEGER PRIMARY KEY,
+    nom_categorie VARCHAR(100) UNIQUE NOT NULL,
+    description TEXT,
+    image_url VARCHAR(255),
+    est_active BOOLEAN DEFAULT TRUE,
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE Marque (
+    id_marque INTEGER PRIMARY KEY,
+    nom_marque VARCHAR(100) UNIQUE NOT NULL,
+    pays_origine VARCHAR(100),
+    logo_url VARCHAR(255),
+    description TEXT,
+    est_active BOOLEAN DEFAULT TRUE,
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE Produits (
+    id_produit INTEGER PRIMARY KEY,
+    nom_produit VARCHAR(200) NOT NULL,
+    description TEXT,
+    prix DECIMAL(10, 2) NOT NULL,
+    quantite_stock INTEGER NOT NULL DEFAULT 0,
+    id_categorie INTEGER NOT NULL,
+    id_marque INTEGER NOT NULL,
+    image_url VARCHAR(255),
+    est_disponible BOOLEAN DEFAULT TRUE,
+    date_ajout TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    date_modification TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_categorie) REFERENCES Categorie(id_categorie) ON DELETE RESTRICT,
+    FOREIGN KEY (id_marque) REFERENCES Marque(id_marque) ON DELETE RESTRICT,
+    CONSTRAINT chk_prix_positif CHECK (prix >= 0),
+    CONSTRAINT chk_stock_positif CHECK (quantite_stock >= 0)
+);
+
+
+CREATE TABLE Stock (
+    id_stock INTEGER PRIMARY KEY,
+    id_produit INTEGER UNIQUE NOT NULL,
+    quantite_disponible INTEGER NOT NULL DEFAULT 0,
+    quantite_reservee INTEGER DEFAULT 0,
+    seuil_alerte INTEGER DEFAULT 10,
+    date_derniere_maj TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_produit) REFERENCES Produits(id_produit) ON DELETE CASCADE,
+    CONSTRAINT chk_quantite_stock CHECK (quantite_disponible >= 0 AND quantite_reservee >= 0)
+);
+
+
+CREATE TABLE LivraisonFournisseur (
+    id_livraison INTEGER PRIMARY KEY,
+    id_produit INTEGER NOT NULL,
+    date_livraison DATE NOT NULL,
+    quantite_livree INTEGER NOT NULL,
+    note_evaluation DECIMAL(3, 2),
+    commentaire TEXT,
+    nom_fournisseur VARCHAR(150),
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_produit) REFERENCES Produits(id_produit) ON DELETE CASCADE,
+    CONSTRAINT chk_quantite_livree CHECK (quantite_livree > 0),
+    CONSTRAINT chk_note_evaluation CHECK (note_evaluation >= 0 AND note_evaluation <= 5)
+);
+
+CREATE TABLE Panier (
+    id_panier INTEGER PRIMARY KEY,
+    id_client INTEGER UNIQUE NOT NULL,
+    id_produit INTEGER NOT NULL,
+    quantite INTEGER NOT NULL DEFAULT 1,
+    date_ajout TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_client) REFERENCES Client(id_client) ON DELETE CASCADE,
+    FOREIGN KEY (id_produit) REFERENCES Produits(id_produit) ON DELETE CASCADE,
+    CONSTRAINT chk_quantite_panier CHECK (quantite > 0),
+    UNIQUE(id_client, id_produit)
+);
+
+
+CREATE TABLE EtatCmd (
+    id_etat INTEGER PRIMARY KEY,
+    libelle_etat VARCHAR(50) UNIQUE NOT NULL,  -- 'En attente', 'Validée', 'Expédiée', 'Livrée', 'Annulée'
+    description TEXT,
+    CONSTRAINT chk_libelle_etat CHECK (libelle_etat IN ('En attente', 'Validée', 'Expédiée', 'Livrée', 'Annulée', 'Retournée'))
+);
+
+
+CREATE TABLE Commandes (
+    id_commande INTEGER PRIMARY KEY,
+    id_client INTEGER NOT NULL,
+    id_adresse INTEGER NOT NULL,
+    id_etat INTEGER NOT NULL,
+    date_commande TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    montant_total DECIMAL(10, 2) NOT NULL,
+    frais_livraison DECIMAL(10, 2) DEFAULT 0,
+    date_livraison_estimee DATE,
+    date_livraison_reelle DATE,
+    FOREIGN KEY (id_client) REFERENCES Client(id_client) ON DELETE RESTRICT,
+    FOREIGN KEY (id_adresse) REFERENCES AdresseClient(id_adresse) ON DELETE RESTRICT,
+    FOREIGN KEY (id_etat) REFERENCES EtatCmd(id_etat) ON DELETE RESTRICT,
+    CONSTRAINT chk_montant_total CHECK (montant_total >= 0),
+    CONSTRAINT chk_frais_livraison CHECK (frais_livraison >= 0)
+);
+
+
+CREATE TABLE Paiement (
+    id_paiement INTEGER PRIMARY KEY,
+    id_commande INTEGER UNIQUE NOT NULL,
+    date_paiement TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    montant_paye DECIMAL(10, 2) NOT NULL,
+    methode_paiement VARCHAR(50) NOT NULL,  -- 'Carte bancaire', 'PayPal', 'Virement'
+    statut_paiement VARCHAR(50) NOT NULL DEFAULT 'En attente',  -- 'En attente', 'Validé', 'Échoué', 'Remboursé'
+    transaction_id VARCHAR(100) UNIQUE,
+    FOREIGN KEY (id_commande) REFERENCES Commandes(id_commande) ON DELETE RESTRICT,
+    CONSTRAINT chk_montant_paye CHECK (montant_paye > 0),
+    CONSTRAINT chk_methode_paiement CHECK (methode_paiement IN ('Carte bancaire', 'PayPal', 'Virement', 'Espèces')),
+    CONSTRAINT chk_statut_paiement CHECK (statut_paiement IN ('En attente', 'Validé', 'Échoué', 'Remboursé'))
+);
+
+
+CREATE TABLE Facture (
+    id_facture INTEGER PRIMARY KEY,
+    id_paiement INTEGER UNIQUE NOT NULL,
+    numero_facture VARCHAR(50) UNIQUE NOT NULL,
+    date_facture TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    montant_facture DECIMAL(10, 2) NOT NULL,
+    fichier_pdf_url VARCHAR(255),
+    FOREIGN KEY (id_paiement) REFERENCES Paiement(id_paiement) ON DELETE RESTRICT,
+    CONSTRAINT chk_montant_facture CHECK (montant_facture > 0)
+);
+
+
+CREATE TABLE Avis (
+    id_avis INTEGER PRIMARY KEY,
+    id_client INTEGER NOT NULL,
+    id_produit INTEGER NOT NULL,
+    note INTEGER NOT NULL,
+    commentaire TEXT,
+    date_avis TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    est_verifie BOOLEAN DEFAULT FALSE,
+    est_visible BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (id_client) REFERENCES Client(id_client) ON DELETE CASCADE,
+    FOREIGN KEY (id_produit) REFERENCES Produits(id_produit) ON DELETE CASCADE,
+    CONSTRAINT chk_note CHECK (note >= 1 AND note <= 5),
+    UNIQUE(id_client, id_produit)
+);
+
+
+CREATE TABLE HistoriqueRecommandations (
+    id_recommandation INTEGER PRIMARY KEY,
+    id_client INTEGER NOT NULL,
+    id_produit INTEGER NOT NULL,
+    score_recommandation DECIMAL(5, 2),  -- Score de pertinence (0-100)
+    source_recommandation VARCHAR(100),  -- 'Historique d'achat', 'Produits similaires', 'Populaire', 'Promotion'
+    date_recommandation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    a_ete_clique BOOLEAN DEFAULT FALSE,
+    date_clic TIMESTAMP,
+    a_ete_achete BOOLEAN DEFAULT FALSE,
+    date_achat TIMESTAMP,
+    FOREIGN KEY (id_client) REFERENCES Client(id_client) ON DELETE CASCADE,
+    FOREIGN KEY (id_produit) REFERENCES Produits(id_produit) ON DELETE CASCADE,
+    CONSTRAINT chk_score CHECK (score_recommandation >= 0 AND score_recommandation <= 100),
+    CONSTRAINT chk_source CHECK (source_recommandation IN ('Historique achat', 'Produits similaires', 'Populaire', 'Promotion', 'IA'))
+);
