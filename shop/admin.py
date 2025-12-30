@@ -10,7 +10,7 @@ from .models import (
 
 
 # ====================================================================
-# ADMIN: Client (Utilisateur personnalisé)
+# ADMIN: Client (Utilisateur personnalisé)  hamza
 # ====================================================================
 @admin.register(Client)
 class ClientAdmin(UserAdmin):
