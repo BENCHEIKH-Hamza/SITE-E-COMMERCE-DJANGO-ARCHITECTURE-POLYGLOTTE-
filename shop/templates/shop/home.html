@@ -1,0 +1,420 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===============================
+   VARIABLES GLOBAL STYLE BLANC
+================================ */
+:root {
+    --black: #000000;
+    --text-main: #14313A;
+    --text-muted: #6b7280;
+    --border: #e4ebea;
+
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow: 0 12px 32px rgba(0,0,0,0.12);
+    --transition: .25s ease;
+}
+
+/* ===============================
+   GLOBAL
+================================ */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Roboto', system-ui, sans-serif;
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+/* ===============================
+   HEADER PRO
+================================ */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #000000;
+    text-decoration: none;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: #f3f4f6;
+    color: #000000;
+}
+
+/* DROPDOWN */
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown > span {
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 120%;
+    left: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    display: none;
+    min-width: 200px;
+    z-index: 100;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--text-main);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.dropdown-menu a:hover {
+    background: #f3f4f6;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* ACTIONS */
+.nav-strong {
+    color: #000000;
+    font-weight: 700;
+}
+
+.nav-pill {
+    background: #000000;
+    color: #ffffff;
+}
+
+.nav-pill:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+/* ===============================
+   HERO
+================================ */
+.hero {
+    width: 92%;
+    max-width: 1200px;
+    margin: 36px auto 46px;
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 40px;
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+.hero p {
+    max-width: 540px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.hero-btn {
+    margin-top: 18px;
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: #000000;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ===============================
+   PRODUITS
+================================ */
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-header {
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.section-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+#products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition);
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 16px;
+}
+
+.product-info h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.price {
+    margin-top: 6px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+.product-info button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: #000000;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+    margin-top: 60px;
+    padding: 26px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+
+        <!-- LOGO -->
+        <div class="brand">
+            <a href="{% url 'home' %}" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" class="brand-logo">
+                <span class="brand-name">ASTA</span>
+            </a>
+        </div>
+
+        <!-- NAV -->
+        <nav>
+            <div class="nav-dropdown">
+                <span class="nav-link nav-strong">Produits</span>
+                <div class="dropdown-menu">
+                    <a href="{% url 'home' %}" {% if not selected_categorie %}style="background: #f3f4f6; font-weight: 600;"{% endif %}>
+                        Tous les produits
+                    </a>
+                    {% for cat in categories %}
+                        {% if cat.est_active %}
+                            <a href="{% url 'home' %}?categorie={{ cat.id }}" {% if selected_categorie == cat.id %}style="background: #f3f4f6; font-weight: 600; color: #000000;"{% endif %}>
+                                {{ cat.nom_categorie }}
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'profil' %}" class="nav-link">Mon profil</a>
+                <a href="{% url 'logout' %}" class="nav-link">Déconnexion</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="nav-link">Login</a>
+            {% endif %}
+
+            <a href="{% url 'cart' %}" class="nav-link nav-pill">
+                Panier {% if cart_count > 0 %}<span style="background: white; color: #000000; border-radius: 50%; padding: 2px 6px; font-size: 0.75rem; margin-left: 4px; font-weight: 700;">{{ cart_count }}</span>{% endif %}
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Style moderne & minimaliste</h1>
+    <p>
+        Une boutique professionnelle, claire et élégante.
+        Trouvez facilement vos produits grâce à une navigation simple et efficace.
+    </p>
+    <a href="#products-grid" class="hero-btn">Voir les produits →</a>
+</section>
+
+<div class="container">
+    <div class="section-header">
+        <h2 class="section-title">
+            {% if selected_categorie %}
+                {% for cat in categories %}
+                    {% if cat.id == selected_categorie %}
+                        {{ cat.nom_categorie }}
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                Produits disponibles
+            {% endif %}
+        </h2>
+        <p class="section-subtitle">
+            {% if selected_categorie %}
+                {{ products|length }} produit{{ products|length|pluralize }} dans cette catégorie
+            {% else %}
+                {{ products|length }} produit{{ products|length|pluralize }} disponible{{ products|length|pluralize }}
+            {% endif %}
+        </p>
+    </div>
+
+    {% if products %}
+        <div id="products-grid">
+            {% for product in products %}
+            <a href="{% url 'product_detail' product.id %}" class="product-card">
+                {% if product.image_url %}
+                    <img src="{{ product.image_url.url }}" alt="{{ product.nom_produit }}">
+                {% else %}
+                    <img src="{% static 'shop/image/'|add:product.nom_produit|add:'.png' %}" alt="{{ product.nom_produit }}">
+                {% endif %}
+                <div class="product-info">
+                    <h3>{{ product.nom_produit }}</h3>
+                    <div class="price">{{ product.prix|floatformat:2 }} DH</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+                        {{ product.categorie.nom_categorie }}
+                    </div>
+                    <button>Voir détails →</button>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 60px 20px; background: #f9fafb; border-radius: var(--radius-lg); border: 1px dashed #d1d9d8;">
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 12px;">
+                Aucun produit disponible
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+                {% if selected_categorie %}
+                    Aucun produit trouvé dans cette catégorie.
+                {% else %}
+                    Aucun produit disponible pour le moment.
+                {% endif %}
+            </p>
+            <a href="{% url 'home' %}" style="display: inline-block; margin-top: 16px; padding: 10px 20px; background: #000000; color: white; text-decoration: none; border-radius: 999px; font-weight: 600;">
+                Voir tous les produits
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<footer>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 20px;">
+        <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" style="width: 60px; height: 60px; object-fit: contain; border-radius: 8px;">
+        <div style="text-align: center;">
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">© 2025 — ASTA. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

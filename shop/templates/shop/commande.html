@@ -1,0 +1,6 @@
+<h3>Mes commandes</h3>
+{% for cmd in client.commandes.all %}
+    <p>Commande #{{ cmd.id }} — {{ cmd.montant_final }} DH</p>
+{% empty %}
+    <p>Aucune commande</p>
+{% endfor %}

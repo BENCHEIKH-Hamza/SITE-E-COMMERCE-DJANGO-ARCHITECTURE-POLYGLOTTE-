@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.nom_produit }} - Boutique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --black: #000000;
+    --text-main: #14313A;
+    --text-muted: #6b7280;
+    --border: #e4ebea;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow: 0 12px 32px rgba(0,0,0,0.12);
+    --transition: .25s ease;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Roboto', system-ui, sans-serif;
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #000000;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: #f3f4f6;
+    color: #000000;
+}
+
+.nav-pill {
+    background: #000000;
+    color: #ffffff;
+}
+
+.nav-pill:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+.pd-wrapper {
+    width: 92%;
+    max-width: 1100px;
+    margin: 60px auto 90px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 40px;
+}
+
+.pd-image-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e4ebea;
+}
+
+.pd-image-card img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+.pd-info-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e4ebea;
+}
+
+.pd-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.pd-price {
+    margin-top: 6px;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+.pd-divider {
+    margin: 22px 0 16px;
+    height: 1px;
+    background: #e4ebea;
+    border: none;
+}
+
+.pd-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.pd-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.pd-meta {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.pd-form {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pd-qty-input {
+    width: 80px;
+    padding: 9px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid #d1d9d8;
+}
+
+.pd-btn-add {
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: none;
+    background: #000000;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.pd-btn-add:hover {
+    background: #111111;
+}
+
+@media (max-width: 900px) {
+    .pd-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <a href="{% url 'home' %}" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" class="brand-logo">
+                <span class="brand-name">ASTA</span>
+            </a>
+        </div>
+        <nav>
+            <a href="{% url 'home' %}" class="nav-link">Accueil</a>
+            <a href="{% url 'cart' %}" class="nav-link nav-pill">
+                Panier {% if cart_count > 0 %}<span style="background: white; color: #000000; border-radius: 50%; padding: 2px 6px; font-size: 0.75rem; margin-left: 4px; font-weight: 700;">{{ cart_count }}</span>{% endif %}
+            </a>
+        </nav>
+    </div>
+</header>
+
+<div class="pd-wrapper">
+    <div class="pd-image-card">
+        {% if product.image_url %}
+            <img src="{{ product.image_url.url }}" alt="{{ product.nom_produit }}">
+        {% else %}
+            <img src="{% static 'shop/image/'|add:product.nom_produit|add:'.png' %}" alt="{{ product.nom_produit }}">
+        {% endif %}
+    </div>
+
+    <div class="pd-info-card">
+        <h1 class="pd-title">{{ product.nom_produit }}</h1>
+        <div class="pd-price">{{ product.prix|floatformat:2 }} DH</div>
+        <div class="pd-meta">
+            Catégorie: {{ product.categorie.nom_categorie }} | 
+            Marque: {{ product.marque.nom_marque }} | 
+            Stock: {{ product.quantite_stock }}
+        </div>
+
+        <hr class="pd-divider">
+
+        <div>
+            <div class="pd-section-title">Description</div>
+            <p class="pd-description">
+                {% if product.description %}
+                    {{ product.description }}
+                {% else %}
+                    Produit de qualité supérieure. Détails disponibles sur demande.
+                {% endif %}
+            </p>
+        </div>
+
+        <form method="post" action="{% url 'add_to_cart' %}" class="pd-form">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <div>
+                <label for="quantity" class="pd-section-title">Quantité:</label>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.quantite_stock }}" class="pd-qty-input">
+            </div>
+            <button type="submit" class="pd-btn-add">
+                Ajouter au panier →
+            </button>
+        </form>
+    </div>
+</div>
+
+<footer style="margin-top: 60px; padding: 40px 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border);">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+        <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" style="width: 60px; height: 60px; object-fit: contain; border-radius: 8px;">
+        <p style="margin: 0;">© 2025 — ASTA. Tous droits réservés.</p>
+    </div>
+</footer>
+
+</body>
+</html>

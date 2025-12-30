@@ -3,7 +3,7 @@ CREATE TABLE Client (
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
-    mot_de_passe VARCHAR(255) NOT NULL,  -- Hash du mot de passe
+    mot_de_passe VARCHAR(255) NOT NULL,  
     telephone VARCHAR(20),
     date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     est_actif BOOLEAN DEFAULT TRUE,
@@ -27,7 +27,7 @@ CREATE TABLE Notification (
     id_notification INTEGER PRIMARY KEY,
     id_client INTEGER NOT NULL,
     message TEXT NOT NULL,
-    type_notification VARCHAR(50) NOT NULL,  -- 'commande', 'paiement', 'livraison', 'promotion'
+    type_notification VARCHAR(50) NOT NULL,  
     date_envoi TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     est_lu BOOLEAN DEFAULT FALSE,
     date_lecture TIMESTAMP,
@@ -117,7 +117,7 @@ CREATE TABLE Panier (
 
 CREATE TABLE EtatCmd (
     id_etat INTEGER PRIMARY KEY,
-    libelle_etat VARCHAR(50) UNIQUE NOT NULL,  -- 'En attente', 'Validée', 'Expédiée', 'Livrée', 'Annulée'
+    libelle_etat VARCHAR(50) UNIQUE NOT NULL,  
     description TEXT,
     CONSTRAINT chk_libelle_etat CHECK (libelle_etat IN ('En attente', 'Validée', 'Expédiée', 'Livrée', 'Annulée', 'Retournée'))
 );
@@ -188,8 +188,8 @@ CREATE TABLE HistoriqueRecommandations (
     id_recommandation INTEGER PRIMARY KEY,
     id_client INTEGER NOT NULL,
     id_produit INTEGER NOT NULL,
-    score_recommandation DECIMAL(5, 2),  -- Score de pertinence (0-100)
-    source_recommandation VARCHAR(100),  -- 'Historique d'achat', 'Produits similaires', 'Populaire', 'Promotion'
+    score_recommandation DECIMAL(5, 2), 
+    source_recommandation VARCHAR(100), 
     date_recommandation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     a_ete_clique BOOLEAN DEFAULT FALSE,
     date_clic TIMESTAMP,

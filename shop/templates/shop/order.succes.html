@@ -1,0 +1,15 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Commande Réussie{% endblock %}
+
+{% block content %}
+<div class="container" style="text-align: center; padding: 80px 0;">
+    <h2 style="color: #28a745; font-size: 3em; margin-bottom: 20px;">🎉 Commande Réussie !</h2>
+    <p style="font-size: 1.2em; color: #555;">Merci pour votre achat. Votre commande a été traitée avec succès (simulation).</p>
+    <p style="font-size: 1.1em; margin-top: 30px;">Nous vous contacterons pour les détails de livraison.</p>
+    
+    <a href="{% url 'home' %}" class="cta-button" style="margin-top: 50px; padding: 15px 30px; font-size: 1.1em;">
+        Retour à l'Accueil
+    </a>
+</div>
+{% endblock content %}

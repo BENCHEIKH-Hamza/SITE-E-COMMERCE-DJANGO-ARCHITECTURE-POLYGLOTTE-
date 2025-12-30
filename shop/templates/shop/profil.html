@@ -1,0 +1,347 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - ASTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --black: #000000;
+    --text-main: #14313A;
+    --text-muted: #6b7280;
+    --border: #e4ebea;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow: 0 12px 32px rgba(0,0,0,0.12);
+    --transition: .25s ease;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Roboto', system-ui, sans-serif;
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #000000;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: #f3f4f6;
+    color: #000000;
+}
+
+.nav-pill {
+    background: #000000;
+    color: #ffffff;
+}
+
+.nav-pill:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+.profil-page {
+    width: 92%;
+    max-width: 900px;
+    margin: 40px auto 90px;
+}
+
+.profil-top {
+    margin-bottom: 18px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #000000;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.profil-header {
+    margin-bottom: 32px;
+}
+
+.profil-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.profil-subtitle {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.profil-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid #e4ebea;
+    box-shadow: var(--shadow);
+    padding: 40px;
+}
+
+.profil-section {
+    margin-bottom: 32px;
+}
+
+.profil-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e4ebea;
+}
+
+.info-row {
+    display: flex;
+    padding: 16px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    min-width: 180px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.info-value {
+    flex: 1;
+    color: #000000;
+    font-size: 0.95rem;
+}
+
+.info-value.empty {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.logout-btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: 1px solid #d1d9d8;
+    background: #ffffff;
+    color: #000000;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.logout-btn:hover {
+    background: #f3f4f6;
+    border-color: #000000;
+}
+
+@media (max-width: 600px) {
+    .profil-card {
+        padding: 24px;
+    }
+    
+    .info-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .info-label {
+        min-width: auto;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <a href="{% url 'home' %}" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" class="brand-logo">
+                <span class="brand-name">ASTA</span>
+            </a>
+        </div>
+        <nav>
+            <a href="{% url 'home' %}" class="nav-link">Accueil</a>
+            <a href="{% url 'cart' %}" class="nav-link">Panier</a>
+            <a href="{% url 'logout' %}" class="nav-link">Déconnexion</a>
+        </nav>
+    </div>
+</header>
+
+<div class="profil-page">
+    <div class="profil-top">
+        <a href="{% url 'home' %}" class="back-link">
+            ← Retour à l'accueil
+        </a>
+    </div>
+
+    <div class="profil-header">
+        <h1 class="profil-title">Mon Profil</h1>
+        <p class="profil-subtitle">Gérez vos informations personnelles</p>
+    </div>
+
+    <div class="profil-card">
+        <div class="profil-section">
+            <h2 class="section-title">Informations personnelles</h2>
+            
+            <div class="info-row">
+                <div class="info-label">Nom complet</div>
+                <div class="info-value">
+                    {% if client.first_name or client.last_name %}
+                        {{ client.first_name }} {{ client.last_name }}
+                    {% else %}
+                        <span class="empty">Non renseigné</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ client.email }}</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Téléphone</div>
+                <div class="info-value">
+                    {% if client.telephone %}
+                        {{ client.telephone }}
+                    {% else %}
+                        <span class="empty">Non renseigné</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Nom d'utilisateur</div>
+                <div class="info-value">{{ client.username }}</div>
+            </div>
+        </div>
+
+        <div class="profil-section">
+            <h2 class="section-title">Informations de compte</h2>
+            
+            <div class="info-row">
+                <div class="info-label">Date d'inscription</div>
+                <div class="info-value">
+                    {% if client.date_joined %}
+                        {{ client.date_joined|date:"d/m/Y à H:i" }}
+                    {% else %}
+                        <span class="empty">Non disponible</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Dernière connexion</div>
+                <div class="info-value">
+                    {% if client.last_login %}
+                        {{ client.last_login|date:"d/m/Y à H:i" }}
+                    {% else %}
+                        <span class="empty">Jamais connecté</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Statut du compte</div>
+                <div class="info-value">
+                    {% if client.is_active %}
+                        <span style="color: #10b981;">✓ Actif</span>
+                    {% else %}
+                        <span style="color: #ef4444;">✗ Inactif</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Se déconnecter →
+        </a>
+    </div>
+</div>
+
+<footer style="margin-top: 60px; padding: 40px 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border);">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+        <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" style="width: 60px; height: 60px; object-fit: contain; border-radius: 8px;">
+        <p style="margin: 0;">© 2025 — ASTA. Tous droits réservés.</p>
+    </div>
+</footer>
+
+</body>
+</html>

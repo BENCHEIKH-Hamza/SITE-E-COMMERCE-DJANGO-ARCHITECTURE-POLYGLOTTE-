@@ -111,10 +111,9 @@ class Marque(models.Model):
         db_table = 'marque'
         verbose_name = 'Marque'
         verbose_name_plural = 'Marques'
-    
+
     def __str__(self):
         return self.nom_marque
-
 
 class Produit(models.Model):
     """Catalogue des produits"""
@@ -151,7 +150,6 @@ class Produit(models.Model):
         if avis:
             return sum([a.note for a in avis]) / len(avis)
         return 0
-
 
 class Stock(models.Model):
     """Gestion détaillée du stock"""
@@ -210,7 +208,6 @@ class LivraisonFournisseur(models.Model):
     def __str__(self):
         return f"Livraison {self.produit.nom_produit} - {self.date_livraison}"
 
-
 class Panier(models.Model):
     """Panier d'achat des clients"""
     client = models.ForeignKey(Client, on_delete=models.CASCADE, related_name='panier')
@@ -253,8 +250,6 @@ class EtatCmd(models.Model):
     
     def __str__(self):
         return self.libelle_etat
-
-
 
 class Commande(models.Model):
     """Commandes passées par les clients"""

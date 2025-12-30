@@ -1,0 +1,447 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Panier - Boutique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --black: #000000;
+    --text-main: #14313A;
+    --text-muted: #6b7280;
+    --border: #e4ebea;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow: 0 12px 32px rgba(0,0,0,0.12);
+    --transition: .25s ease;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Roboto', system-ui, sans-serif;
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #000000;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: #f3f4f6;
+    color: #000000;
+}
+
+.nav-pill {
+    background: #000000;
+    color: #ffffff;
+}
+
+.nav-pill:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+.cart-page {
+    width: 92%;
+    max-width: 1100px;
+    margin: 40px auto 90px;
+}
+
+.cart-top {
+    margin-bottom: 18px;
+}
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #000000;
+    transition: var(--transition);
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+.cart-header {
+    margin-bottom: 22px;
+}
+
+.cart-title {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.cart-subtitle {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    gap: 26px;
+}
+
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cart-list {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid #e4ebea;
+    box-shadow: var(--shadow);
+    padding: 10px 16px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf2f2;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-img {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid #e4ebea;
+}
+
+.cart-item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-name a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.cart-item-name a:hover {
+    text-decoration: underline;
+}
+
+.cart-item-meta {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.cart-item-qty {
+    min-width: 60px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.cart-item-price,
+.cart-item-subtotal {
+    min-width: 100px;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.cart-item-subtotal {
+    font-weight: 700;
+    color: #000000;
+}
+
+.cart-summary {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid #e4ebea;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+.summary-title {
+    margin: 0 0 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin: 8px 0;
+    color: var(--text-muted);
+}
+
+.summary-divider {
+    margin: 16px 0;
+    border: none;
+    height: 1px;
+    background: #e4ebea;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.summary-total-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #000000;
+}
+
+.summary-total-amount {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 14px 0;
+    border-radius: 999px;
+    border: none;
+    background: #000000;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.checkout-btn:hover {
+    background: #111111;
+    transform: translateY(-2px);
+}
+
+.cart-empty {
+    margin-top: 40px;
+    padding: 60px 24px;
+    border-radius: var(--radius-lg);
+    border: 1px dashed #d1d9d8;
+    background: #ffffff;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.cart-empty a {
+    color: #000000;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cart-empty a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <a href="{% url 'home' %}" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" class="brand-logo">
+                <span class="brand-name">ASTA</span>
+            </a>
+        </div>
+        <nav>
+            <a href="{% url 'home' %}" class="nav-link">Accueil</a>
+            <a href="{% url 'cart' %}" class="nav-link nav-pill">
+                Panier {% if cart_count > 0 %}<span style="background: white; color: #000000; border-radius: 50%; padding: 2px 6px; font-size: 0.75rem; margin-left: 4px; font-weight: 700;">{{ cart_count }}</span>{% endif %}
+            </a>
+        </nav>
+    </div>
+</header>
+
+<div class="cart-page">
+    <div class="cart-top">
+        <a href="{% url 'home' %}" class="back-home">
+            ← Retour à l'accueil
+        </a>
+    </div>
+
+    <div class="cart-header">
+        <h2 class="cart-title">Votre panier</h2>
+        <p class="cart-subtitle">Tous les produits que vous avez sélectionnés</p>
+    </div>
+
+    {% if items %}
+    <div class="cart-layout">
+        <div class="cart-list">
+            {% for item in items %}
+            <div class="cart-item">
+                <div class="cart-item-img">
+                    {% if item.product.image_url %}
+                        <img src="{{ item.product.image_url.url }}" alt="{{ item.product.nom_produit }}">
+                    {% else %}
+                        <img src="{% static 'shop/image/'|add:item.product.nom_produit|add:'.png' %}" alt="{{ item.product.nom_produit }}">
+                    {% endif %}
+                </div>
+
+                <div class="cart-item-main">
+                    <div class="cart-item-name">
+                        <a href="{% url 'product_detail' item.product.id %}">
+                            {{ item.product.nom_produit }}
+                        </a>
+                    </div>
+                    <div class="cart-item-meta">
+                        Prix unitaire : {{ item.product.prix|floatformat:2 }} DH | 
+                        Catégorie : {{ item.product.categorie.nom_categorie }}
+                    </div>
+                </div>
+
+                <div class="cart-item-qty">x {{ item.quantity }}</div>
+
+                <div class="cart-item-price">
+                    {{ item.product.prix|floatformat:2 }} DH
+                </div>
+
+                <div class="cart-item-subtotal">
+                    {{ item.subtotal|floatformat:2 }} DH
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <aside class="cart-summary">
+            <h3 class="summary-title">Résumé de la commande</h3>
+
+            <div class="summary-line">
+                <span>Nombre d'articles</span>
+                <span>{{ items|length }}</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Quantité totale</span>
+                <span>{{ total_quantity }} article{{ total_quantity|pluralize }}</span>
+            </div>
+
+            <hr class="summary-divider">
+
+            <div class="summary-total">
+                <span class="summary-total-label">Total</span>
+                <span class="summary-total-amount">{{ total|floatformat:2 }} DH</span>
+            </div>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'checkout' %}" class="checkout-btn">
+                    Passer au paiement →
+                </a>
+            {% else %}
+                <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius-md); padding: 12px; margin-bottom: 12px; font-size: 0.9rem; color: #856404;">
+                    <strong>⚠️ Connexion requise</strong><br>
+                    Vous devez vous connecter pour passer commande. Si vous n'avez pas de compte, <a href="{% url 'register' %}" style="color: #000000; font-weight: 600;">créez-en un ici</a>.
+                </div>
+                <a href="{% url 'login' %}" class="checkout-btn" style="background: #000000;">
+                    Se connecter et commander →
+                </a>
+            {% endif %}
+        </aside>
+    </div>
+
+    {% else %}
+        <div class="cart-empty">
+            <p style="font-size: 1.1rem; margin-bottom: 12px;">Votre panier est vide</p>
+            <p>Vous n'avez pas encore sélectionné de produits.</p>
+            <br>
+            <a href="{% url 'home' %}">Commencer vos achats →</a>
+        </div>
+    {% endif %}
+</div>
+
+<footer style="margin-top: 60px; padding: 40px 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border);">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+        <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" style="width: 60px; height: 60px; object-fit: contain; border-radius: 8px;">
+        <p style="margin: 0;">© 2025 — ASTA. Tous droits réservés.</p>
+    </div>
+</footer>
+
+</body>
+</html>

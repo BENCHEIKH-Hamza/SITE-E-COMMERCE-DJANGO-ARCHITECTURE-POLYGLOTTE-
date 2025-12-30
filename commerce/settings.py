@@ -12,6 +12,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
+
+import os;
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -30,6 +33,8 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
+# commerce/settings.py
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -37,7 +42,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'shop'
+    # VOTRE APPLICATION DOIT ÊTRE ICI
+    'shop', 
 ]
 AUTH_USER_MODEL = 'shop.Client'
 
@@ -75,20 +81,38 @@ WSGI_APPLICATION = 'commerce.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# C:\emsi_2eme\NoSql\E-commerce\commerce\settings.py
+
+# ... (autres imports et paramètres) ...
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'e-commerce',           # Nom de votre base de données
-        'USER': 'root',                    # Votre utilisateur MySQL
-        'PASSWORD': 'AZER.1234',  # Votre mot de passe MySQL
-        'HOST': 'localhost',               # ou '127.0.0.1'
-        'PORT': '3307',                    # Port par défaut MySQL
+        # Changer l'ENGINE pour MySQL
+        'ENGINE': 'django.db.backends.mysql', 
+        
+        # Nom de votre base de données créée dans MySQL Workbench
+        'NAME': 'commerce', 
+        
+        # Utilisateur MySQL (souvent 'root' pour le développement)
+        'USER': 'root', 
+        
+        # Mot de passe de votre utilisateur MySQL
+        'PASSWORD': 'viscabarca123', 
+        
+        # Adresse du serveur (local pour le développement)
+        'HOST': 'localhost', 
+        
+        # Port MySQL (par défaut 3306)
+        'PORT': '3306', 
+        
+        # Options de connexion recommandées
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-            'charset': 'utf8mb4',
-        },
+        }
     }
 }
+
+# ... (reste de vos paramètres) ...
 
 
 # Password validation
@@ -127,7 +151,29 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+
+
+STATICFILES_DIRS = [
+    # Assurez-vous que ce chemin pointe vers le dossier qui contient 1.png, 2.png, etc.
+    os.path.join(BASE_DIR, 'shop/templates/shop/image'),
+]
+
+# Fichiers médias (uploads)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+
+
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'login'
+
+AUTH_USER_MODEL = 'shop.Client'
+

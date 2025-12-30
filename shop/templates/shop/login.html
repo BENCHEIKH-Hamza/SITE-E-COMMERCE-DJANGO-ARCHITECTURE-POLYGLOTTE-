@@ -1,0 +1,162 @@
+{% block content %}
+
+<style>
+    :root {
+        --deep-teal: #000000;   /* NOIR pour le titre */
+        --sand: #000000;
+        --text-main: #14313A;
+        --text-muted: #6b7280;
+        --radius-lg: 20px;
+        --radius-md: 12px;
+        --shadow: 0 12px 32px rgba(0,0,0,0.12);
+        --transition: .25s ease;
+    }
+
+    .auth-wrapper {
+        width: 100%;
+        max-width: 420px;
+        margin: 60px auto;
+        padding: 0 16px;
+        animation: fadeIn .5s ease-out both;
+        font-family: 'Roboto', system-ui, sans-serif;
+    }
+
+    .auth-card {
+        background: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 32px 26px;
+        box-shadow: var(--shadow);
+        border: 1px solid #e4ebea;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Cercle décoratif */
+    .auth-card::before {
+        content: "";
+        position: absolute;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: rgba(0,0,0,0.08);
+        top: -60px;
+        right: -40px;
+    }
+
+    /* TITRE EN NOIR (SEUL CHANGEMENT ICI) */
+    .auth-title {
+        text-align: center;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: #000000;
+    }
+
+    .auth-sub {
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-main);
+    }
+
+    form input {
+        width: 100%;
+        padding: 10px 13px;
+        margin-bottom: 18px;
+        border-radius: var(--radius-md);
+        border: 1px solid #d1d9d8;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border .2s ease, box-shadow .2s ease;
+    }
+
+    form input:focus {
+        border-color: #000000;
+        box-shadow: 0 0 0 3px rgba(0,0,0,0.15);
+    }
+
+    /* BOUTON NOIR COMME DEMANDÉ */
+    .auth-btn {
+        width: 100%;
+        padding: 12px 0;
+        border-radius: 999px;
+        border: none;
+        background: #000000;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 12px 26px rgba(0,0,0,0.25);
+        transition: var(--transition);
+    }
+
+    .auth-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+        background: #111111;
+    }
+
+    .auth-footer {
+        margin-top: 16px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .auth-footer a {
+        color: #000000;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <h2 class="auth-title">Connexion</h2>
+        <p class="auth-sub">Connectez-vous à votre espace client.</p>
+
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="email">Adresse Email :</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="auth-btn">
+                Se connecter →
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Pas encore de compte ?
+            <a href="{% url 'register' %}">Créer un compte</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
