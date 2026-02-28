@@ -200,6 +200,28 @@ nav {
 /* ===============================
    PRODUITS
 ================================ */
+/* ===============================
+   GALLERY
+================================ */
+.gallery {
+    width: 92%;
+    max-width: 1200px;
+    margin: 18px auto;
+}
+.gallery-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 12px 6px;
+}
+.gallery-row img {
+    height: 140px;
+    width: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
 .container {
     width: 92%;
     max-width: 1200px;
@@ -343,7 +365,14 @@ footer {
         Une boutique professionnelle, claire et élégante.
         Trouvez facilement vos produits grâce à une navigation simple et efficace.
     </p>
-    <a href="#products-grid" class="hero-btn">Voir les produits →</a>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#products-grid" class="hero-btn">Voir les produits →</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'recommendations' %}" class="hero-btn" style="background:#111; color:white;">Voir mes recommandations</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="hero-btn" style="background:#111; color:white;">Voir mes recommandations</a>
+        {% endif %}
+    </div>
 </section>
 
 <div class="container">

@@ -12,7 +12,6 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
-
 import os;
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -84,32 +83,31 @@ WSGI_APPLICATION = 'commerce.wsgi.application'
 # C:\emsi_2eme\NoSql\E-commerce\commerce\settings.py
 
 # ... (autres imports et paramètres) ...
-
 DATABASES = {
     'default': {
-        # Changer l'ENGINE pour MySQL
-        'ENGINE': 'django.db.backends.mysql', 
-        
-        # Nom de votre base de données créée dans MySQL Workbench
-        'NAME': 'commerce', 
-        
-        # Utilisateur MySQL (souvent 'root' pour le développement)
-        'USER': 'root', 
-        
-        # Mot de passe de votre utilisateur MySQL
-        'PASSWORD': 'viscabarca123', 
-        
-        # Adresse du serveur (local pour le développement)
-        'HOST': 'localhost', 
-        
-        # Port MySQL (par défaut 3306)
-        'PORT': '3306', 
-        
-        # Options de connexion recommandées
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        }
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
+}
+
+MONGODB_SETTINGS = {
+    'host': 'localhost',
+    'port': 27017,
+    'db_name': 'nosql_orders',
+}
+
+NEO4J_SETTINGS = {
+    'uri': 'neo4j://localhost:7687',
+    'user': 'neo4j',
+    'password': 'root1234',  
+    'database': 'e-commerce',  
+}
+
+REDIS_SETTINGS = {
+    'host': 'localhost',
+    'port': 6379,
+    'db': 0,
+    'decode_responses': True,  # Décoder les réponses en string au lieu de bytes
 }
 
 # ... (reste de vos paramètres) ...

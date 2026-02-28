@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande Réussie - ASTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --black: #000000;
+    --text-main: #14313A;
+    --text-muted: #6b7280;
+    --border: #e4ebea;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow: 0 12px 32px rgba(0,0,0,0.12);
+    --transition: .25s ease;
+    --success: #10b981;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Roboto', system-ui, sans-serif;
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #000000;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: #f3f4f6;
+    color: #000000;
+}
+
+.success-page {
+    width: 92%;
+    max-width: 800px;
+    margin: 60px auto 90px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 30px;
+    background: linear-gradient(135deg, var(--success), #059669);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);
+}
+
+.success-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #000000;
+    margin-bottom: 16px;
+}
+
+.success-message {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.order-details {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 40px;
+    margin: 40px 0;
+    text-align: left;
+}
+
+.order-details h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.order-info {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.info-value {
+    font-weight: 700;
+    color: #000000;
+}
+
+.order-items {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 2px solid var(--border);
+}
+
+.order-items h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #000000;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.item-row:last-child {
+    border-bottom: none;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-name {
+    font-weight: 600;
+    color: #000000;
+    margin-bottom: 4px;
+}
+
+.item-details {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.item-price {
+    font-weight: 700;
+    color: #000000;
+    font-size: 1.1rem;
+}
+
+.order-total {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.total-amount {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 14px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.btn-primary {
+    background: #000000;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #111111;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #000000;
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+}
+
+@media (max-width: 600px) {
+    .success-title {
+        font-size: 2rem;
+    }
+    
+    .order-details {
+        padding: 24px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <a href="{% url 'home' %}" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" class="brand-logo">
+                <span class="brand-name">ASTA</span>
+            </a>
+        </div>
+        <nav>
+            <a href="{% url 'home' %}" class="nav-link">Accueil</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'mes_commandes' %}" class="nav-link">Mes commandes</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<div class="success-page">
+    <div class="success-icon">✓</div>
+    
+    <h1 class="success-title">Commande Confirmée !</h1>
+    <p class="success-message">
+        Merci pour votre achat. Votre commande a été créée avec succès et sera traitée rapidement.
+    </p>
+
+    {% if order %}
+    <div class="order-details">
+        <h3>Détails de votre commande</h3>
+        
+        <div class="order-info">
+            <div class="info-row">
+                <span class="info-label">Numéro de commande</span>
+                <span class="info-value">#{{ order.id|slice:":8" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Date</span>
+                <span class="info-value">{{ order.date_commande|date:"d F Y à H:i" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">État</span>
+                <span class="info-value">{{ order.etat }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Adresse de livraison</span>
+                <span class="info-value">
+                    {{ order.adresse.rue }}, {{ order.adresse.ville }}<br>
+                    {{ order.adresse.code_postal }}, {{ order.adresse.pays }}
+                </span>
+            </div>
+        </div>
+
+        <div class="order-items">
+            <h4>Articles commandés</h4>
+            {% for item in order.items %}
+            <div class="item-row">
+                <div class="item-info">
+                    <div class="item-name">{{ item.produit_nom }}</div>
+                    <div class="item-details">Quantité: {{ item.quantite }} × {{ item.prix_unitaire|floatformat:2 }} DH</div>
+                </div>
+                <div class="item-price">{{ item.sous_total|floatformat:2 }} DH</div>
+            </div>
+            {% endfor %}
+
+            <div class="order-total">
+                <span class="total-label">Total</span>
+                <span class="total-amount">{{ order.montant_final|floatformat:2 }} DH</span>
+            </div>
+        </div>
+    </div>
+    {% elif order_id %}
+    <div class="order-details">
+        <h3>Votre commande a été créée</h3>
+        <div class="order-info">
+            <div class="info-row">
+                <span class="info-label">Numéro de commande</span>
+                <span class="info-value">#{{ order_id|slice:":8" }}</span>
+            </div>
+        </div>
+        <p style="text-align: center; color: var(--text-muted); margin-top: 20px;">
+            Les détails complets seront disponibles dans "Mes commandes".
+        </p>
+    </div>
+    {% endif %}
+
+    <div class="action-buttons">
+        <a href="{% url 'mes_commandes' %}" class="btn btn-primary">
+            Voir mes commandes
+        </a>
+        <a href="{% url 'home' %}" class="btn btn-secondary">
+            Continuer mes achats
+        </a>
+    </div>
+</div>
+
+<footer style="margin-top: 60px; padding: 40px 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border);">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+        <img src="{% static 'logo.jpg' %}" alt="Logo Boutique" style="width: 60px; height: 60px; object-fit: contain; border-radius: 8px;">
+        <p style="margin: 0;">© 2025 — ASTA. Tous droits réservés.</p>
+    </div>
+</footer>
+
+</body>
+</html>
+

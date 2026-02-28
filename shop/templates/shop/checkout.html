@@ -293,24 +293,46 @@ nav {
             {% csrf_token %}
             
             <div class="form-group">
-                <label for="nom" class="form-label">Nom complet</label>
-                <input type="text" id="nom" name="nom" required class="form-input" placeholder="Votre nom complet">
+                <label for="rue" class="form-label">Rue</label>
+                <input type="text" id="rue" name="rue" required class="form-input" value="{% if adresse %}{{ adresse.rue }}{% endif %}" placeholder="Numéro et nom de rue">
             </div>
 
             <div class="form-group">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" id="email" name="email" required class="form-input" placeholder="votre@email.com">
+                <label for="ville" class="form-label">Ville</label>
+                <input type="text" id="ville" name="ville" required class="form-input" value="{% if adresse %}{{ adresse.ville }}{% endif %}" placeholder="Ville">
             </div>
 
             <div class="form-group">
-                <label for="adresse" class="form-label">Adresse de livraison</label>
-                <textarea id="adresse" name="adresse" required rows="3" class="form-textarea" placeholder="Rue, Ville, Code postal"></textarea>
+                <label for="code_postal" class="form-label">Code postal</label>
+                <input type="text" id="code_postal" name="code_postal" required class="form-input" value="{% if adresse %}{{ adresse.code_postal }}{% endif %}" placeholder="Code postal">
             </div>
+
+            <div class="form-group">
+                <label for="pays" class="form-label">Pays</label>
+                <input type="text" id="pays" name="pays" required class="form-input" value="{% if adresse %}{{ adresse.pays }}{% else %}Maroc{% endif %}" placeholder="Pays">
+            </div>
+
+            <hr class="section-divider">
 
             <hr class="section-divider">
 
             <h3 class="section-title">Informations de paiement</h3>
             <p class="section-note">(Simulation : Cliquez ci-dessous pour confirmer la commande.)</p>
+
+            <div class="form-group">
+                <label for="methode_paiement" class="form-label">Méthode de paiement</label>
+                <select id="methode_paiement" name="methode_paiement" required class="form-input">
+                    <option value="Carte bancaire">Carte bancaire</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="Virement">Virement</option>
+                    <option value="Espèces">Espèces</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="frais_livraison" class="form-label">Frais de livraison (DH)</label>
+                <input type="number" id="frais_livraison" name="frais_livraison" step="0.01" min="0" value="30.00" required class="form-input">
+            </div>
 
             <button type="submit" class="submit-btn">
                 Confirmer la commande et payer →

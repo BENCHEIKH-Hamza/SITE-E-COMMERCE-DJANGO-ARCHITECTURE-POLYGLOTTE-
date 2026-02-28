@@ -9,8 +9,10 @@ urlpatterns = [
     path('checkout/', views.checkout_view, name='checkout'),
     path('contact/', views.contact_view, name='contact'),
     path('order_success/', views.order_success_view, name='order_success'),
+    path('mes-commandes/', views.mes_commandes_view, name='mes_commandes'),
     path('register/', views.register, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('profil/', views.profil, name='profil'),
+    path('recommendations/', views.recommendations_view, name='recommendations'),
 ]
